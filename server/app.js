@@ -14,7 +14,6 @@ const httpStatus = require("http-status");
 const otherHelper = require("./helper/others.helper");
 const { AddErrorToLogs } = require("./modules/bug/bugController");
 const changephoto = require("./helper/photomanipulate").changephoto;
-const { initSettings } = require("./helper/settings.helper");
 const app = express();
 // Logger middleware
 app.use(logger("dev"));
@@ -49,14 +48,18 @@ app.use(cookieParser());
 app.use(passport.initialize());
 
 async function SettingInitiate() {
-  await initSettings().then(() => {
-    // const auth = require('./helper/auth.helper');
-    // auth(passport);
-    // // Passport Config
-    // require('./helper/passport.helper')(passport);
-  });
+  try {
+    const auth = require('./helper/auth.helper');
+    await auth(passport);
+    passport._strategy('google-auth-token').authenticate({});
+  } catch (err) {
+    console.log("| Error occurred:", err.message);
+  }
+
   return null;
 }
+
+SettingInitiate();
 
 // CORS setup for dev
 app.use(function (req, res, next) {

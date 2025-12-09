@@ -8,21 +8,19 @@ const http = require("http");
 const app = require("./app");
 const port = process.env.PORT || 4000;
 const env = process.env.ENV || "Development";
-const app_name = process.env.APP_NAME || "Vegan Rob's DAO Server";
 const server = http.createServer(app);
 
 app.set("PORT_NUMBER", port);
 
 //  Start the app on the specific interface (and port).
-server.listen(port, () => {
+server.listen(port, async () => {
   const data = new Date();
   console.log("|--------------------------------------------");
-  console.log("| Server       : " + app_name);
   console.log("| Environment  : " + env);
   console.log("| Port         : " + port);
   console.log("| Date         : " + data.toJSON().split("T").join(" "));
   console.log("|--------------------------------------------");
-  console.log("| Waiting For Database Connection ");
+  console.log("| Server is running successfully! ");
 });
 
 process.on("SIGTERM", () => {
